@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nillv - Minecraft Mods Bundle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeDown 1s ease;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      animation: fadeUp 1s ease;
+    }
+
+    .product-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .product-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .product-info h2 {
+      color: #0d47a1;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #e53935;
+      margin: 15px 0;
+      animation: fadeUp 1.4s ease;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-right: 10px;
+      font-size: 1.3rem;
+    }
+
+    .buy-btn {
+      display: inline-block;
+      background: #1a73e8;
+      color: white;
+      padding: 14px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    .buy-btn:hover {
+      background: #0d47a1;
+      transform: scale(1.1);
+    }
+
+    .countdown {
+      margin: 20px 0;
+      font-size: 1.3rem;
+      color: #d32f2f;
+      font-weight: bold;
+      background: #ffe5e5;
+      padding: 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: #222;
+      color: #ddd;
+      animation: fadeUp 1.6s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TONI Mods</h1>
+    <p>The Ultimate Minecraft Mods Bundle + Limited Time Offer 🎁</p>
+  </header>
+
+  <div class="container">
+    <img src="https://l.top4top.io/p_3557v8bfq1.png" alt="Minecraft Mods" class="product-img">
+
+    <div class="product-info">
+      <h2>🗂 The Legendary Mod Bundle + FREE Bonuses</h2>
+      <p>
+        Level up your Minecraft world with this <b>epic mods pack</b>! <br>
+        Includes 5+ legendary mods like: <br>
+        ✨ Magic Spells | ⚔️ Jujutsu Kaisen | 🐘 200+ Wild Animals <br>
+        Plus: Zombie Apocalypse 🧟 & C7 Guns 🔫 for FREE!
+      </p>
+
+      <!-- Countdown Timer -->
+      <div id="countdown" class="countdown"></div>
+
+      <!-- Prices -->
+      <p class="price">
+        <span class="old-price">$9.99</span> $5.99 🔥
+      </p>
+
+      <!-- Buy button (Gumroad link) -->
+      <a class="buy-btn" href="https://tonimods.gumroad.com/l/LegendaryMod" target="_blank">
+        🛒 Buy Now
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>©️ 2025 Nillv. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Countdown Timer (48 hours, auto reset)
+    const countdownElement = document.getElementById("countdown");
+    const offerDuration = 48 * 60 * 60 * 1000; // 48 hours in ms
+    let endTime = new Date().getTime() + offerDuration;
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      let distance = endTime - now;
+
+      // If time is up → reset timer
+      if (distance <= 0) {
+        endTime = new Date().getTime() + offerDuration;
+        distance = endTime - now;
+      }
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `⏳ Offer ends in: ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
